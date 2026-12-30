@@ -1,0 +1,22 @@
+[project]
+name = "galaxy2nix-lock"
+version = "0.1.0"
+description = "Generate galaxy-lock.json (Nix hashes for Ansible collections and roles) from requirements.yml"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Glenn Pratt" }]
+# ansible-core is deliberate: its resolver is the only authority on what a
+# requirements.yml means, so we drive it instead of reimplementing it.
+dependencies = ["ansible-core", "pyyaml"]
+
+[project.scripts]
+galaxy2nix-lock = "galaxy2nix_lock.cli:main"
+galaxy2nix-serve = "galaxy2nix_lock.shim:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/galaxy2nix_lock"]

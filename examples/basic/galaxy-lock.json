@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "requirements": {
+    "collections": [
+      {
+        "name": "community.general",
+        "version": ">=14.0.0,<15.0.0"
+      },
+      {
+        "name": "community.docker",
+        "version": ">=5.0.0"
+      },
+      {
+        "name": "ansible.utils"
+      }
+    ],
+    "roles": [
+      {
+        "name": "geerlingguy.ntp"
+      }
+    ]
+  },
+  "collections": {
+    "ansible.utils": {
+      "version": "6.1.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ansible-collections/ansible.utils",
+        "rev": "1f3e1bdfe2ba8904d397222dd6f90911d6f2402b",
+        "hash": "sha256-KODawKojDoJhuWrWpYoOwB3UTv9pIKvv/7aLwx497u4="
+      }
+    },
+    "community.docker": {
+      "version": "5.4.2",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ansible-collections/community.docker",
+        "rev": "ade613b433b4511d918141ad926b88b5c623a207",
+        "hash": "sha256-gdfpdDOtKlMRwjy46zGFIq/VvkVCl5SGVJPvNx7mSdU="
+      }
+    },
+    "community.general": {
+      "version": "14.1.0",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ansible-collections/community.general",
+        "rev": "cc761228a823927e5e9e85a6d8b0683aa0269ddd",
+        "hash": "sha256-vpGKqQNHDpBJfHQqSXIa9mhCaEVhIDsKUNlfPAtzo2E="
+      }
+    },
+    "community.library_inventory_filtering_v1": {
+      "version": "1.1.5",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ansible-collections/community.library_inventory_filtering",
+        "rev": "5f70dd8678885157cb186e8b64382a30cab3e12f",
+        "hash": "sha256-U1Rh55K7El6IOxwRiqKdQcrSZ3rCbM6WztcPyVKXkCs="
+      }
+    }
+  },
+  "roles": {
+    "geerlingguy.ntp": {
+      "version": "4.0.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/geerlingguy/ansible-role-ntp",
+        "rev": "97e3451fc831c5d291addcce04599253cdca7a87",
+        "hash": "sha256-iH7FBDaVw6hbyDWVfs1fkUxqGQ9Tw38tZI6unqdd+70="
+      }
+    }
+  }
+}

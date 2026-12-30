@@ -1,0 +1,21 @@
+# Runs entirely on localhost, but touches one thing from every locked source:
+# a filter with a Python dependency, a module, and a role.
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Filter from ansible.utils (needs netaddr)
+      ansible.builtin.assert:
+        that: "'192.168.1.7/24' | ansible.utils.ipaddr('network') == '192.168.1.0'"
+
+    - name: Module from community.general
+      community.general.ini_file:
+        path: "{{ out }}/demo.ini"
+        section: galaxy2nix
+        option: works
+        value: "yes"
+        mode: "0644"
+
+    - name: Role vars from geerlingguy.ntp
+      ansible.builtin.include_role:
+        name: geerlingguy.ntp
+      when: false

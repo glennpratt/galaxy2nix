@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - name: Flake check (lock tool tests + offline playbook run)
+        run: nix flake check -L
+      - name: Example lock matches its requirements
+        run: nix run .#galaxy2nix-lock -- --check -r examples/basic/requirements.yml

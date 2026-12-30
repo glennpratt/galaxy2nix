@@ -1,0 +1,10 @@
+collections:
+  - name: community.general
+    version: ">=14.0.0,<15.0.0"
+  # Brings in community.library_inventory_filtering_v1 transitively.
+  - name: community.docker
+    version: ">=5.0.0"
+  - name: ansible.utils
+
+roles:
+  - name: geerlingguy.ntp
