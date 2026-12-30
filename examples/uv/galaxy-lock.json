@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "requirements": {
+    "collections": [
+      {
+        "name": "kubernetes.core",
+        "version": "6.6.0"
+      },
+      {
+        "name": "community.mongodb",
+        "version": "1.8.1"
+      },
+      {
+        "name": "https://github.com/ansible-collections/community.general",
+        "version": "14.0.1",
+        "type": "git"
+      }
+    ],
+    "roles": [
+      {
+        "name": "geerlingguy.ntp",
+        "version": "4.0.1"
+      }
+    ]
+  },
+  "collections": {
+    "ansible.posix": {
+      "version": "2.2.2",
+      "source": {
+        "type": "galaxy",
+        "url": "https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/ansible-posix-2.2.2.tar.gz",
+        "hash": "sha256-AKWMXYBMmtyZw8PcG58iRvS7X3M3lBRA4JVvDjHDuCs="
+      }
+    },
+    "community.general": {
+      "version": "14.0.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/ansible-collections/community.general",
+        "rev": "bfe334c57c3962b6660bfdad1b589cc04223e58a",
+        "hash": "sha256-a1CRR7djpWNVBK2fLDfkISHWNjmqkkDRWF5mPKKjE+k="
+      }
+    },
+    "community.library_inventory_filtering_v1": {
+      "version": "1.1.5",
+      "source": {
+        "type": "galaxy",
+        "url": "https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/community-library_inventory_filtering_v1-1.1.5.tar.gz",
+        "hash": "sha256-y7nobFsXIN8h6UDO3NLz4SJsOCYmI+CQqINxJhBzOFE="
+      }
+    },
+    "community.mongodb": {
+      "version": "1.8.1",
+      "source": {
+        "type": "galaxy",
+        "url": "https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/community-mongodb-1.8.1.tar.gz",
+        "hash": "sha256-qxCdUhuAZb0O5Qp1shTJm2F+lbOfQq8CLOOy0DwcJSg="
+      }
+    },
+    "kubernetes.core": {
+      "version": "6.6.0",
+      "source": {
+        "type": "galaxy",
+        "url": "https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/kubernetes-core-6.6.0.tar.gz",
+        "hash": "sha256-RpFaR9yTNGnc1Ey7TnIiA4dv93d9Kps+gckwYMZizkk="
+      }
+    }
+  },
+  "roles": {
+    "geerlingguy.ntp": {
+      "version": "4.0.1",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/geerlingguy/ansible-role-ntp",
+        "rev": "97e3451fc831c5d291addcce04599253cdca7a87",
+        "hash": "sha256-iH7FBDaVw6hbyDWVfs1fkUxqGQ9Tw38tZI6unqdd+70="
+      }
+    }
+  }
+}

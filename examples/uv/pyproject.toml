@@ -1,0 +1,14 @@
+[project]
+name = "galaxy2nix-example-uv"
+version = "0.1.0"
+description = "galaxy2nix example with ansible-core and Python libraries from uv.lock"
+requires-python = ">=3.12"
+dependencies = [
+    # ansible-core, not ansible: that one bundles its own collections.
+    "ansible-core~=2.21.0",
+    # Imported by the kubernetes.core modules.
+    "kubernetes",
+]
+
+[tool.uv]
+package = false

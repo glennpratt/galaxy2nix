@@ -1,0 +1,20 @@
+# Galaxy and git side by side.
+collections:
+  # From Galaxy.
+  - name: kubernetes.core
+    version: 6.6.0
+
+  # From Galaxy; depends on ansible.posix and community.general.
+  - name: community.mongodb
+    version: 1.8.1
+
+  # From git, the way you would use a fork. It also satisfies the dependency
+  # above, so Galaxy's community.general is never fetched.
+  - name: https://github.com/ansible-collections/community.general
+    version: 14.0.1 # any tag, branch or full commit SHA
+    type: git
+
+roles:
+  # Galaxy only points at GitHub for roles, so this is locked as a commit too.
+  - name: geerlingguy.ntp
+    version: 4.0.1

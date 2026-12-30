@@ -47,11 +47,37 @@ role by hash, and gives you `ansible-playbook` with exactly those available.
    }
    ```
 
-   To take Python from `uv.lock` instead, pass `pythonEnv = myUv2nixVenv;` (it
-   must contain `ansible-core`).
+3. Put it in a dev shell, or `nix run` it. The wrapped commands find everything
+   through Ansible's normal search paths, so playbooks don't change.
 
 [examples/basic](examples/basic) is a complete project. `nix flake check` runs
 its playbook inside the build sandbox, with no network.
+
+## With uv
+
+If you manage Python with [uv](https://docs.astral.sh/uv/), pass a
+[uv2nix](https://github.com/pyproject-nix/uv2nix) environment as `pythonEnv`
+instead of using `extraPythonPackages`:
+
+```nix
+galaxy2nix.lib.mkAnsibleEnv {
+  inherit pkgs;
+  pythonEnv = pythonSet.mkVirtualEnv "ansible-python" workspace.deps.default;
+  lockFile = ./galaxy-lock.json;
+};
+```
+
+`uv.lock` then pins ansible-core and Python libraries, and `galaxy-lock.json`
+pins collections and roles. This is also how to get an ansible-core version
+that nixpkgs doesn't have.
+
+- Depend on `ansible-core`, not `ansible`, which bundles its own collections.
+- Run the wrapped commands, not `uv run ansible-playbook`: uv's own `.venv`
+  doesn't know about the locked collections.
+
+[examples/uv](examples/uv) does this, with collections from git and Galaxy side
+by side; [dev/flake.nix](dev/flake.nix) has the full uv2nix setup and an offline
+check (`nix flake check ./dev`).
 
 ## Without Galaxy: `--from-git`
 
@@ -102,6 +128,9 @@ wasn't reachable for the test.
 `ansible-galaxy collection install -s http://127.0.0.1:8080 community.docker`.
 
 ## What can be locked
+
+Entries can be mixed freely in one file. A collection taken from git, such as a
+fork, also satisfies other collections' dependencies on it.
 
 | `requirements.yml` entry | Locked as |
 | --- | --- |

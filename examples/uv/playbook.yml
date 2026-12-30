@@ -1,0 +1,28 @@
+# Runs offline on localhost.
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Module from the git collection
+      community.general.ini_file:
+        path: "{{ out }}/demo.ini"
+        section: galaxy2nix
+        option: works
+        value: "yes"
+        mode: "0644"
+
+    - name: Module from a Galaxy collection that needs a library from uv.lock
+      kubernetes.core.k8s_info:
+        kind: Pod
+        host: http://127.0.0.1:9 # nothing listens here
+        api_key: unused
+      register: k8s
+      ignore_errors: true
+
+    - name: It got as far as connecting, so the library was found
+      ansible.builtin.assert:
+        that: "'Connection refused' in k8s.msg"
+
+    - name: Role from Galaxy
+      ansible.builtin.include_role:
+        name: geerlingguy.ntp
+      when: false

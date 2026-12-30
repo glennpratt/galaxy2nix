@@ -13,5 +13,9 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@v16
       - name: Flake check (lock tool tests + offline playbook run)
         run: nix flake check -L
-      - name: Example lock matches its requirements
-        run: nix run .#galaxy2nix-lock -- --check -r examples/basic/requirements.yml
+      - name: Dev flake check (uv2nix example, git and Galaxy mixed)
+        run: nix flake check ./dev -L
+      - name: Example locks match their requirements
+        run: |
+          nix run .#galaxy2nix-lock -- --check -r examples/basic/requirements.yml
+          nix run .#galaxy2nix-lock -- --check -r examples/uv/requirements.yml
